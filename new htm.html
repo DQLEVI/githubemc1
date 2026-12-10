@@ -3,17 +3,90 @@ Completed with input: {
   "path": "C:\\Users\\Priya\\.vscode\\code\\gito\\githubemc1\\new htm.html"
 }
 
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tharun</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>Welcome to Git O</h1>
-    <p>Hello, Tharun!</p>
+
+<div class="sidebar">
+    <h2>⚡ DashPro</h2>
+    <a class="active" href="#">🏠 Dashboard</a>
+    <a href="#">📊 Analytics</a>
+    <a href="#">📁 Projects</a>
+    <a href="#">👥 Customers</a>
+    <a href="#">⚙️ Settings</a>
+    <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's your overview.</p>
+        </div>
+        <div class="profile">
+            <span id="clock"></span>
+            <div class="avatar">JD</div>
+        </div>
+    </header>
+
+    <section class="cards">
+        <div class="card">
+            <p>Total Revenue</p>
+            <h2>$24,500</h2>
+            <span>↑ 12.5% this month</span>
+        </div>
+        <div class="card">
+            <p>Total Users</p>
+            <h2 id="users">1,250</h2>
+            <span>↑ 8.2% this month</span>
+        </div>
+        <div class="card">
+            <p>Total Orders</p>
+            <h2>856</h2>
+            <span>↑ 15.3% this month</span>
+        </div>
+        <div class="card">
+            <p>Conversion Rate</p>
+            <h2>4.85%</h2>
+            <span>↑ 2.4% this month</span>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="panel chart-panel">
+            <h2>Revenue Analytics</h2>
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h2>Recent Activity</h2>
+            <div class="activity">🟢 New user registered <small>2 min ago</small></div>
+            <div class="activity">🛒 New order received <small>15 min ago</small></div>
+            <div class="activity">💳 Payment completed <small>30 min ago</small></div>
+            <div class="activity">📦 Product delivered <small>1 hour ago</small></div>
+            <button class="action" onclick="addActivity()">+ Add Activity</button>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Quick Actions</h2>
+        <div class="actions">
+            <button class="action" onclick="showMessage('New project created!')">+ New Project</button>
+            <button class="action" onclick="showMessage('Report generated!')">📄 Generate Report</button>
+            <button class="action" onclick="showMessage('Settings opened!')">⚙️ Settings</button>
+        </div>
+    </section>
+</main>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
 </body>
 </html>
-```
