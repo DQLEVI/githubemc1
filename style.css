@@ -1,0 +1,259 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    display: flex;
+    background: #f4f6fb;
+    color: #20243a;
+    transition: 0.3s;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: #171b35;
+    color: white;
+    padding: 30px 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    margin-bottom: 40px;
+    color: #8d9cff;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    color: #c4c8dd;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #39416d;
+    color: white;
+}
+
+.sidebar button {
+    margin-top: 30px;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+main {
+    margin-left: 240px;
+    padding: 35px;
+    width: calc(100% - 240px);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+header p {
+    color: #888;
+    margin-top: 8px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    background: #6979ed;
+    color: white;
+    border-radius: 50%;
+    padding: 13px;
+    font-weight: bold;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #20243a0a;
+}
+
+.card {
+    transition: 0.3s;
+    border-bottom: 3px solid #7887f3;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px #20243a15;
+}
+
+.card p {
+    color: #888;
+}
+
+.card h2 {
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.card span {
+    color: #17a878;
+    font-size: 13px;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.panel h2 {
+    margin-bottom: 25px;
+}
+
+.chart-panel {
+    min-height: 350px;
+}
+
+.activity {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.activity small {
+    display: block;
+    color: #999;
+    margin-top: 5px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.action {
+    padding: 12px 20px;
+    border: none;
+    background: #6979ed;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action:hover {
+    background: #4b5bd0;
+    transform: scale(1.04);
+}
+
+#toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #171b35;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+#toast.show {
+    opacity: 1;
+}
+
+.dark {
+    background: #101426;
+    color: white;
+}
+
+.dark .card,
+.dark .panel {
+    background: #202944;
+    color: white;
+}
+
+.dark .activity {
+    border-color: #39415b;
+}
+
+.dark header p,
+.dark .card p {
+    color: #bbc3d8;
+}
+
+@media(max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 5px;
+        overflow: hidden;
+    }
+
+    .sidebar h2 {
+        font-size: 0;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        text-align: center;
+    }
+
+    .sidebar button {
+        font-size: 0;
+    }
+
+    main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        padding: 15px;
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
